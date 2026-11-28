@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#101827"><title>Avenir AI</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--text:#eef4ff;--muted:#9fb0c8;--accent:#35d0ba;--blue:#5795ff;--line:#263650}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101d32,#08101d 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:24px 20px 18px;background:linear-gradient(120deg,#142b45,#122038);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#071522;font-size:24px;font-weight:900}
+h1{font-size:22px;margin:0;letter-spacing:.5px}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+main{padding:18px 16px 90px;max-width:720px;margin:auto}.welcome{padding:19px;border-radius:20px;background:linear-gradient(130deg,#173e56,#1a3152);border:1px solid #2d5870;margin-bottom:18px}
+.welcome small{color:#a9d9e7}.welcome h2{margin:7px 0;font-size:22px}.welcome p{margin:0;color:#d0e2ef;line-height:1.5}
+.section-title{font-size:17px;margin:22px 2px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:112px;text-align:left;color:var(--text);cursor:pointer}
+.card:active{transform:scale(.98)}.emoji{font-size:25px}.card strong{display:block;margin:8px 0 3px}.card span:last-child{font-size:12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+button{font:inherit}.primary{border:0;background:var(--accent);color:#061820;padding:12px 16px;border-radius:12px;font-weight:800;margin-top:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#101a2b;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:3}
+.nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}.nav button b{font-size:19px}.nav button.active{color:var(--accent)}
+.back{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 12px;margin:0 0 14px}
+h2{font-size:21px}h3{font-size:16px;color:var(--accent);margin-bottom:7px}.muted{color:var(--muted);line-height:1.55}
+.formula{background:#081522;border:1px solid #29435d;padding:13px;border-radius:12px;font-family:ui-monospace,monospace;font-size:17px;text-align:center;margin:10px 0}
+ul{padding-left:20px;color:#d3deed;line-height:1.8}.quiz label{display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0}.quiz input{margin-right:8px}
+input[type=number]{width:100%;padding:12px;border-radius:10px;background:#081522;color:white;border:1px solid var(--line);margin:6px 0 12px}
+.result{font-weight:700;color:var(--accent);margin-top:10px}.hidden{display:none}
+footer{text-align:center;color:#7386a2;font-size:11px;padding:20px}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">A</div><div><h1>AVENIR AI</h1><p>Automatisme • Informatique • Électricité</p></div></div></header>
+<main id="app">
+<section id="home">
+ <div class="welcome"><small>BIENVENUE DANS TON ESPACE D'APPRENTISSAGE</small><h2>Construis ton avenir avec la technologie.</h2><p>Apprends les bases, révise les formules et entraîne-toi à ton rythme.</p></div>
+ <h3 class="section-title">Domaines d'apprentissage</h3>
+ <div class="grid">
+  <button class="card" onclick="openCourse('electricite')"><span class="emoji">⚡</span><strong>Électricité</strong><span>Grandeurs, circuits, lois</span></button>
+  <button class="card" onclick="openCourse('electronique')"><span class="emoji">🔌</span><strong>Électronique</strong><span>Composants et circuits</span></button>
+  <button class="card" onclick="openCourse('automatisme')"><span class="emoji">⚙️</span><strong>Automatisme</strong><span>Capteurs, actionneurs, PLC</span></button>
+  <button class="card" onclick="openCourse('informatique')"><span class="emoji">💻</span><strong>Informatique</strong><span>Algorithmique et Python</span></button>
+ </div>
+ <h3 class="section-title">Outils rapides</h3>
+ <div class="grid">
+  <button class="card" onclick="showPage('calcul')"><span class="emoji">🧮</span><strong>Calculatrice électrique</strong><span>U, I, R et P</span></button>
+  <button class="card" onclick="showPage('quiz')"><span class="emoji">📝</span><strong>Mini quiz</strong><span>Teste tes connaissances</span></button>
+ </div>
+ <div class="panel"><strong>Conseil d'étude</strong><p class="muted">Comprends d'abord les notions et les unités, puis mémorise les formules et entraîne-toi avec des exercices.</p></div>
+</section>
+<section id="detail" class="hidden"></section>
+<section id="calcul" class="hidden">
+ <button class="back" onclick="showPage('home')">← Retour</button><h2>Calculatrice électrique</h2><p class="muted">Entre deux valeurs pour calculer la troisième avec la loi d'Ohm.</p>
+ <label>Tension U (volts)</label><input id="u" type="number" step="any" placeholder="Ex. 12">
+ <label>Intensité I (ampères)</label><input id="i" type="number" step="any" placeholder="Ex. 2">
+ <label>Résistance R (ohms)</label><input id="r" type="number" step="any" placeholder="Ex. 6">
+ <button class="primary" onclick="calculate()">Calculer la valeur manquante</button><div id="calcresult" class="result"></div>
+ <p class="muted">Formule : U = R × I. Renseigne deux valeurs seulement.</p>
+</section>
+<section id="quiz" class="hidden">
+ <button class="back" onclick="showPage('home')">← Retour</button><h2>Mini quiz – Électricité</h2>
+ <div class="panel quiz">
+ <p><strong>1. Quelle est l'unité de la tension électrique ?</strong></p>
+ <label><input type="radio" name="q1" value="a"> Ampère</label><label><input type="radio" name="q1" value="b"> Volt</label><label><input type="radio" name="q1" value="c"> Ohm</label>
+ <p><strong>2. Quelle formule représente la loi d'Ohm ?</strong></p>
+ <label><input type="radio" name="q2" value="a"> U = R × I</label><label><input type="radio" name="q2" value="b"> P = U + I</label><label><input type="radio" name="q2" value="c"> R = U × I</label>
+ <p><strong>3. L'unité de la résistance est :</strong></p>
+ <label><input type="radio" name="q3" value="a"> Watt</label><label><input type="radio" name="q3" value="b"> Coulomb</label><label><input type="radio" name="q3" value="c"> Ohm</label>
+ <button class="primary" onclick="gradeQuiz()">Corriger</button><div id="quizresult" class="result"></div>
+ </div>
+</section>
+<section id="about" class="hidden"><h2>À propos de Avenir AI</h2><div class="panel"><p>Version 1.0 – application éducative personnelle.</p><p class="muted">Avenir AI est un support de révision pour découvrir l'électricité, l'électronique, l'automatisme et l'informatique.</p><p class="muted">Les contenus sont des résumés pédagogiques. Vérifie les cours et consignes de ton établissement pour le programme officiel.</p></div></section>
+</main>
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)"><b>⌂</b>Accueil</button>
+<button onclick="openCourse('electricite',this)"><b>⚡</b>Cours</button>
+<button onclick="showPage('calcul',this)"><b>∑</b>Calcul</button>
+<button onclick="showPage('about',this)"><b>ⓘ</b>À propos</button>
+</nav>
+<footer>Avenir AI · Apprendre aujourd'hui, construire demain.</footer>
+<script>
+const courses={
+electricite:{title:"Électricité",intro:"Les notions fondamentales pour comprendre les circuits électriques.",sections:[
+["Grandeurs électriques","Tension U (volt, V) : différence de potentiel. Intensité I (ampère, A) : débit de charges. Résistance R (ohm, Ω) : opposition au courant. Puissance P (watt, W) : énergie transférée par unité de temps."],
+["Loi d'Ohm","Pour un conducteur ohmique à température constante, la tension est proportionnelle à l'intensité."],
+["Associations","En série : Req = R1 + R2 + … ; le courant est identique. En parallèle : 1/Req = 1/R1 + 1/R2 + … ; la tension est identique."],
+["Lois de Kirchhoff","Loi des nœuds : somme des courants entrants = somme des courants sortants. Loi des mailles : somme algébrique des tensions dans une maille fermée = 0."],
+["Puissance et énergie","P = U × I ; pour une résistance, P = R × I² = U²/R. Énergie : E = P × t."]
+]},
+electronique:{title:"Électronique",intro:"Découverte des composants et de leurs fonctions.",sections:[
+["Résistance","Limite le courant et provoque une chute de tension."],["Condensateur","Stocke de l'énergie dans un champ électrique. Q = C × U ; énergie Ec = ½ C U²."],["Diode","Composant qui conduit principalement dans un sens."],["Transistor","Composant utilisé notamment comme interrupteur électronique ou amplificateur."]
+]},
+automatisme:{title:"Automatisme",intro:"Un système automatisé réalise une tâche selon une commande.",sections:[
+["Chaîne d'information","Les capteurs acquièrent les informations ; la partie commande les traite."],["Chaîne d'énergie","Alimenter, distribuer, convertir et transmettre l'énergie vers l'actionneur."],["Capteurs et actionneurs","Un capteur détecte une grandeur. Un actionneur produit une action : moteur, vérin, lampe."],["API / PLC","Automate programmable industriel : reçoit les entrées, exécute un programme et commande les sorties."]
+]},
+informatique:{title:"Informatique",intro:"Les bases pour raisonner et programmer.",sections:[
+["Algorithme","Suite finie et ordonnée d'instructions pour résoudre un problème."],["Variables","Une variable stocke une donnée : entier, réel, texte ou booléen."],["Conditions et boucles","SI / SINON permet un choix. POUR et TANT QUE permettent de répéter des instructions."],["Binaire","Le système binaire utilise deux chiffres : 0 et 1."]
+]}
+};
+function setActive(btn){document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
+function showPage(id,btn){['home','detail','calcul','quiz','about'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');setActive(btn||document.querySelectorAll('.nav button')[id==='home'?0:id==='calcul'?2:id==='about'?3:1]);window.scrollTo(0,0)}
+function openCourse(key,btn){let c=courses[key];let out='<button class="back" onclick="showPage(\\'home\\')">← Retour</button><h2>'+c.title+'</h2><p class="muted">'+c.intro+'</p>';c.sections.forEach((s,i)=>out+='<div class="panel"><h3>'+(i+1)+'. '+s[0]+'</h3><p class="muted">'+s[1]+'</p></div>');if(key==='electricite')out+='<div class="panel"><h3>Formules essentielles</h3><div class="formula">U = R × I</div><div class="formula">P = U × I</div><div class="formula">E = P × t</div><div class="formula">Q = I × t</div></div>';document.getElementById('detail').innerHTML=out;showPage('detail',btn||document.querySelectorAll('.nav button')[1])}
+function calculate(){let u=parseFloat(document.getElementById('u').value),i=parseFloat(document.getElementById('i').value),r=parseFloat(document.getElementById('r').value),n=[u,i,r].filter(Number.isFinite).length,res='';if(n!==2){res='Entre exactement deux valeurs numériques.'}else if(!Number.isFinite(u)){if(r===0)res='La résistance ne peut pas être nulle.';else res='U = '+(r*i)+' V'}else if(!Number.isFinite(i)){if(r===0)res='La résistance ne peut pas être nulle.';else res='I = '+(u/r)+' A'}else if(!Number.isFinite(r)){if(i===0)res='Le courant ne peut pas être nul pour calculer R.';else res='R = '+(u/i)+' Ω'}document.getElementById('calcresult').textContent=res}
+function gradeQuiz(){let ans=['b','a','c'],score=0;ans.forEach((a,k)=>{let v=document.querySelector('input[name="q'+(k+1)+'"]:checked');if(v&&v.value===a)score++});document.getElementById('quizresult').textContent='Résultat : '+score+'/3 bonnes réponses.'}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
