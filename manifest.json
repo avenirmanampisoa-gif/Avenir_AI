@@ -1,0 +1,20 @@
+
+{
+  "id": "/Avenir_AI/",
+  "name": "Avenir AI",
+  "short_name": "Avenir",
+  "description": "Application éducative et technologique Avenir AI.",
+  "start_url": "/Avenir_AI/",
+  "scope": "/Avenir_AI/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "https://avenirmanampisoa-gif.github.io/Avenir_AI/icons/512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
